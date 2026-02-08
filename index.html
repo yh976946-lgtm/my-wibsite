@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة مكافحة الحشرات | تخلص من الحشرات نهائياً بضمان سنة</title>
+    <meta name="description" content="شركة متخصصة في مكافحة الحشرات والقوارض، نقدم خدمات مكافحة الصراصير، النمل الأبيض، تعقيم المنازل، خدمات الحدائق والمزارع بمواد آمنة على الأطفال والحيوانات الأليفة">
+    <meta name="keywords" content="مكافحة حشرات، مكافحة قوارض، إبادة صراصير، تعقيم منازل، خدمات حدائق، مكافحة نمل أبيض">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1a5c36",
+                        secondary: "#2d8a5a",
+                        accent: "#f59e0b",
+                        dark: "#1e293b",
+                        whatsapp: "#25D366"
+                    },
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif']
+                    },
+                    spacing: {
+                        '128': '32rem',
+                        '144': '36rem'
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'shake': 'shake 0.5s ease-in-out'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '25%': { transform: 'translateX(-5px)' },
+                            '75%': { transform: 'translateX(5px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --primary-color: #1a5c36;
+            --secondary-color: #2d8a5a;
+            --accent-color: #f59e0b;
+            --whatsapp-color: #25D366;
+            --transition-speed: 0.3s;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://picsum.photos/1920/1080?random=1');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .service-card {
+            transition: all var(--transition-speed) ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transform: translateX(-100%);
+            transition: transform var(--transition-speed) ease;
+        }
+
+        .service-card:hover::before {
+            transform: translateX(0);
+        }
+
+        .testimonial-card {
+            transition: all var(--transition-speed) ease;
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .floating-btn {
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+        }
+
+        .floating-btn:hover {
+            animation: none;
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.4);
+        }
+
+        .progress-bar {
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            width: 0%;
+            position: fixed;
+            top: 0;
+            right: 0;
+            z-index: 100;
+            transition: width 0.3s ease;
+        }
+
+        .cookie-banner {
+            position: fixed;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            background: var(--dark);
+            color: white;
+            padding: 1.5rem;
+            transition: bottom 0.5s ease;
+            z-index: 999;
+        }
+
+        .cookie-banner.show {
+            bottom: 0;
+        }
+
+        .image-zoom {
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .image-zoom img {
+            transition: transform 0.5s ease;
+        }
+
+        .image-zoom:hover img {
+            transform: scale(1.05);
+        }
+
+        .stagger-animation > * {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: staggerFadeIn 0.6s ease forwards;
+        }
+
+        .stagger-animation > *:nth-child(1) { animation-delay: 0.1s; }
+        .stagger-animation > *:nth-child(2) { animation-delay: 0.2s; }
+        .stagger-animation > *:nth-child(3) { animation-delay: 0.3s; }
+        .stagger-animation > *:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes staggerFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 font-cairo text-gray-800">
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/00962780546629" 
+       target="_blank" 
+       class="fixed bottom-6 left-6 z-40 floating-btn bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:bg-[#128C7E] transition-all duration-300">
+        <i class="fab fa-whatsapp text-2xl"></i>
+        <span class="absolute -top-8 right-0 bg-[#25D366] text-white text-xs px-2 py-1 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">تواصل عبر واتساب</span>
+    </a>
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50 glass-effect">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center animate-pulse-slow">
+                        <i class="fas fa-bug text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold gradient-text">مكافحة الحشرات</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="nav-link text-gray-700 hover:text-primary font-medium relative" onclick="event.preventDefault(); scrollToSection('home')">الرئيسية</a>
+                    <a href="#" class="nav-link text-gray-700 hover:text-primary font-medium relative" onclick="event.preventDefault(); scrollToSection('services')">الخدمات</a>
+                    <a href="#" class="nav-link text-gray-700 hover:text-primary font-medium relative" onclick="event.preventDefault(); scrollToSection('why-us')">لماذا نحن؟</a>
+                    <a href="#" class="nav-link text-gray-700 hover:text-primary font-medium relative" onclick="event.preventDefault(); scrollToSection('blog')">المدونة</a>
+                    <a href="#" class="nav-link text-gray-700 hover:text-primary font-medium relative" onclick="event.preventDefault(); scrollToSection('testimonials')">آراء العملاء</a>
+                    <a href="#" class="nav-link text-gray-700 hover:text-primary font-medium relative" onclick="event.preventDefault(); scrollToSection('contact')">اتصل بنا</a>
+                </div>
+
+                <!-- Call to Action Button -->
+                <button onclick="openBookingModal()" class="cta-btn bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-secondary transition-all duration-300 shadow-lg hover:shadow-xl">
+                    <i class="fas fa-phone-alt ml-2"></i>
+                    اتصل الآن
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuButton" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 space-y-4">
+                <a href="#" class="block text-gray-700 hover:text-primary font-medium" onclick="event.preventDefault(); scrollToSection('home')">الرئيسية</a>
+                <a href="#" class="block text-gray-700 hover:text-primary font-medium" onclick="event.preventDefault(); scrollToSection('services')">الخدمات</a>
+                <a href="#" class="block text-gray-700 hover:text-primary font-medium" onclick="event.preventDefault(); scrollToSection('why-us')">لماذا نحن؟</a>
+                <a href="#" class="block text-gray-700 hover:text-primary font-medium" onclick="event.preventDefault(); scrollToSection('blog')">المدونة</a>
+                <a href="#" class="block text-gray-700 hover:text-primary font-medium" onclick="event.preventDefault(); scrollToSection('testimonials')">آراء العملاء</a>
+                <a href="#" class="block text-gray-700 hover:text-primary font-medium" onclick="event.preventDefault(); scrollToSection('contact')">اتصل بنا</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white py-20 md:py-32">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center stagger-animation">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                    تخلص من الحشرات نهائياً بضمان سنة وبمواد آمنة على الأطفال
+                </h1>
+                <p class="text-xl mb-8 text-gray-200">
+                    نقدم حلولاً شاملة لمكافحة جميع أنواع الحشرات والقوارض بأحدث التقنيات ومواد معتمدة من وزارة الصحة
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="openBookingModal()" class="cta-btn bg-accent text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-600 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+                        <i class="fas fa-calendar-check ml-2"></i>
+                        اطلب معاينة مجانية
+                    </button>
+                    <button onclick="openWhatsApp()" class="bg-[#25D366] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#128C7E] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                        <i class="fab fa-whatsapp ml-2"></i>
+                        تواصل عبر واتساب
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold gradient-text mb-4">خدماتنا المتخصصة</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">نقدم مجموعة شاملة من خدمات مكافحة الحشرات والقوارض بفريق متخصص ومواد آمنة</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 stagger-animation">
+                <!-- Service 1 -->
+                <div class="service-card bg-gray-50 rounded-xl p-6 shadow-lg border border-gray-100">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-rat text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">مكافحة القوارض والجرذان</h3>
+                    <p class="text-gray-600 mb-4">إبادة فورية للقوارض والجرذان باستخدام أحدث المصائد والمواد الفعالة مع ضمان عدم عودتها</p>
+                    <a href="#" class="text-secondary font-semibold hover:text-primary inline-flex items-center" onclick="event.preventDefault(); showServiceDetails(1)">
+                        تفاصيل الخدمة 
+                        <i class="fas fa-arrow-left mr-2 transition-transform duration-300 group-hover:-translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-gray-50 rounded-xl p-6 shadow-lg border border-gray-100">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-cockroach text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">إبادة الصراصير والنمل الأبيض</h3>
+                    <p class="text-gray-600 mb-4">القضاء التام على الصراصير والنمل الأبيض (الارضة) بمواد فعالة وآمنة مع متابعة دورية</p>
+                    <a href="#" class="text-secondary font-semibold hover:text-primary inline-flex items-center" onclick="event.preventDefault(); showServiceDetails(2)">
+                        تفاصيل الخدمة 
+                        <i class="fas fa-arrow-left mr-2 transition-transform duration-300 group-hover:-translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-gray-50 rounded-xl p-6 shadow-lg border border-gray-100">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-spray-can text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">تعقيم المنازل والمنشآت</h3>
+                    <p class="text-gray-600 mb-4">خدمات تعقيم شاملة للمنازل والمكاتب والمستشفيات باستخدام تقنيات التعقيم الحديثة</p>
+                    <a href="#" class="text-secondary font-semibold hover:text-primary inline-flex items-center" onclick="event.preventDefault(); showServiceDetails(3)">
+                        تفاصيل الخدمة 
+                        <i class="fas fa-arrow-left mr-2 transition-transform duration-300 group-hover:-translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card bg-gray-50 rounded-xl p-6 shadow-lg border border-gray-100">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-tree text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">خدمات الحدائق والمزارع</h3>
+                    <p class="text-gray-600 mb-4">حماية الحدائق والمزارع من الآفات الزراعية بطرق آمنة على النباتات والتربة</p>
+                    <a href="#" class="text-secondary font-semibold hover:text-primary inline-flex items-center" onclick="event.preventDefault(); showServiceDetails(4)">
+                        تفاصيل الخدمة 
+                        <i class="fas fa-arrow-left mr-2 transition-transform duration-300 group-hover:-translate-x-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section id="why-us" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold gradient-text mb-4">لماذا تختارنا؟</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">نتميز بتقديم خدمات عالية الجودة بمعايير أمان وضمان لا مثيل لها</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-animation">
+                <!-- Feature 1 -->
+                <div class="bg-white rounded-xl p-8 shadow-lg border border-gray-100">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6 mx-auto animate-bounce-slow">
+                        <i class="fas fa-shield-alt text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center text-primary mb-4">الأمان أولاً</h3>
+                    <p class="text-gray-600 text-center">نستخدم مبيدات معتمدة من وزارة الصحة وآمنة تماماً على الأطفال والحيوانات الأليفة، مع شهادات سلامة معتمدة</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white rounded-xl p-8 shadow-lg border border-gray-100">
+                    <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mb-6 mx-auto animate-bounce-slow">
+                        <i class="fas fa-certificate text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center text-primary mb-4">ضمان مكتوب</h3>
+                    <p class="text-gray-600 text-center">نقدم شهادة ضمان مكتوبة بعد كل عملية رش، مع متابعة مجانية خلال فترة الضمان التي تصل إلى سنة كاملة</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white rounded-xl p-8 shadow-lg border border-gray-100">
+                    <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mb-6 mx-auto animate-bounce-slow">
+                        <i class="fas fa-clock text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center text-primary mb-4">خدمة طوارئ 24/7</h3>
+                    <p class="text-gray-600 text-center">فريق عمل متاح على مدار الساعة طوال أيام الأسبوع للتعامل مع حالات الطوارئ والاستجابة السريعة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking System -->
+    <section class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">احجز معاينتك المجانية الآن</h2>
+                    <p class="text-gray-200 text-lg">اختر الوقت المناسب لك وسنقوم بالاتصال بك لتأكيد الموعد</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-8 shadow-2xl glass-effect">
+                    <form id="bookingForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2 font-medium">الاسم الكامل</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300" placeholder="أدخل اسمك الكامل">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2 font-medium">رقم الهاتف</label>
+                                <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300" placeholder="05XXXXXXXX">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2 font-medium">تاريخ المعاينة</label>
+                                <input type="date" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2 font-medium">الوقت المناسب</label>
+                                <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300">
+                                    <option value="">اختر الوقت</option>
+                                    <option value="8-12">8 صباحاً - 12 ظهراً</option>
+                                    <option value="12-4">12 ظهراً - 4 عصراً</option>
+                                    <option value="4-8">4 عصراً - 8 مساءً</option>
+                                    <option value="8-12">8 مساءً - 12 منتصف الليل</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium">نوع الخدمة المطلوبة</label>
+                            <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300">
+                                <option value="">اختر الخدمة</option>
+                                <option value="rodents">مكافحة القوارض والجرذان</option>
+                                <option value="cockroaches">إبادة الصراصير والنمل الأبيض</option>
+                                <option value="sterilization">تعقيم المنازل والمنشآت</option>
+                                <option value="gardens">خدمات الحدائق والمزارع</option>
+                                <option value="other">خدمة أخرى</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium">ملاحظات إضافية (اختياري)</label>
+                            <textarea class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300" rows="3" placeholder="أي تفاصيل إضافية تريد إضافتها..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-primary text-white py-4 rounded-lg font-bold text-lg hover:bg-secondary transition-all duration-300 transform hover:-translate-y-1">
+                            <i class="fas fa-calendar-check ml-2"></i>
+                            تأكيد الحجز
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold gradient-text mb-4">نصائح ومقالات تهمك</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">تعرف على أفضل الطرق للوقاية من الحشرات والحفاظ على منزلك آمناً</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-animation">
+                <!-- Article 1 -->
+                <article class="bg-gray-50 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 image-zoom">
+                    <img src="https://picsum.photos/400/250?random=5" alt="كيف تمنع ظهور الصراصير في الصيف" class="w-full h-48 object-cover" loading="lazy">
+                    <div class="p-6">
+                        <span class="text-sm text-secondary font-semibold">نصائح وقائية</span>
+                        <h3 class="text-xl font-bold text-primary mt-2 mb-3">كيف تمنع ظهور الصراصير في الصيف؟</h3>
+                        <p class="text-gray-600 mb-4">دليل شامل للوقاية من الصراصير خلال فصل الصيف مع نصائح عملية وسهلة التطبيق</p>
+                        <a href="#" class="text-secondary font-semibold hover:text-primary inline-flex items-center" onclick="event.preventDefault(); showArticle(1)">
+                            اقرأ المزيد 
+                            <i class="fas fa-arrow-left mr-2 transition-transform duration-300 group-hover:-translate-x-1"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article class="bg-gray-50 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 image-zoom">
+                    <img src="https://picsum.photos/400/250?random=6" alt="الوقاية من النمل الأبيض في المنازل" class="w-full h-48 object-cover" loading="lazy">
+                    <div class="p-6">
+                        <span class="text-sm text-secondary font-semibold">مكافحة الحشرات</span>
+                        <h3 class="text-xl font-bold text-primary mt-2 mb-3">الوقاية من النمل الأبيض في المنازل</h3>
+                        <p class="text-gray-600 mb-4">أهم الخطوات للوقاية من النمل الأبيض وحماية المنشآت من التلف الناتج عنه</p>
+                        <a href="#" class="text-secondary font-semibold hover:text-primary inline-flex items-center" onclick="event.preventDefault(); showArticle(2)">
+                            اقرأ المزيد 
+                            <i class="fas fa-arrow-left mr-2 transition-transform duration-300 group-hover:-translate-x-1"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article class="bg-gray-50 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 image-zoom">
+                    <img src="https://picsum.photos/400/250?random=7" alt="أفضل طرق التعقيم المنزلي" class="w-full h-48 object-cover" loading="lazy">
+                    <div class="p-6">
+                        <span class="text-sm text-secondary font-semibold">صحة الأسرة</span>
+                        <h3 class="text-xl font-bold text-primary mt-2 mb-3">أفضل طرق التعقيم المنزلي الآمن</h3>
+                        <p class="text-gray-600 mb-4">دليل شامل لتعقيم المنزل بطرق آمنة وفعالة للحفاظ على صحة أفراد الأسرة</p>
+                        <a href="#" class="text-secondary font-semibold hover:text-primary inline-flex items-center" onclick="event.preventDefault(); showArticle(3)">
+                            اقرأ المزيد 
+                            <i class="fas fa-arrow-left mr-2 transition-transform duration-300 group-hover:-translate-x-1"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block bg-primary text-white px-8 py-3 rounded-lg font-bold hover:bg-secondary transition-all duration-300 transform hover:-translate-y-1" onclick="event.preventDefault(); showAllArticles()">
+                    <i class="fas fa-book-open ml-2"></i>
+                    عرض جميع المقالات
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold gradient-text mb-4">آراء عملائنا</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">نفتخر بثقة آلاف العملاء الذين اختاروا خدماتنا</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-animation">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card bg-white rounded-xl p-6">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/60?random=8" alt="محمد أحمد" class="w-12 h-12 rounded-full" loading="lazy">
+                        <div class="mr-4">
+                            <h4 class="font-bold text-primary">محمد أحمد</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"خدمة ممتازة وفريق محترف. تخلصنا من مشكلة الجرذان التي عانينا منها لشهور. الضمان المكتوب أعطانا راحة بال كبيرة."</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-map-marker-alt ml-2"></i>
+                        <span>الرياض - حي النخيل</span>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card bg-white rounded-xl p-6">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/60?random=9" alt="سارة الخالد" class="w-12 h-12 rounded-full" loading="lazy">
+                        <div class="mr-4">
+                            <h4 class="font-bold text-primary">سارة الخالد</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"كنت قلقة على أطفالي من المبيدات، لكن الفريق طمأنني واستخدم مواد آمنة. النتيجة ممتازة والصيانة الدورية مجانية خلال الضمان."</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-map-marker-alt ml-2"></i>
+                        <span>جدة - حي الصفا</span>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card bg-white rounded-xl p-6">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/60?random=10" alt="خالد المري" class="w-12 h-12 rounded-full" loading="lazy">
+                        <div class="mr-4">
+                            <h4 class="font-bold text-primary">خالد المري</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"استجابتهم سريعة للطوارئ، وصلوا خلال ساعتين فقط. خدمة محترفة وأسعار مناسبة. أنصح الجميع بهم."</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-map-marker-alt ml-2"></i>
+                        <span>الدمام - حي الراكة</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Before/After Gallery -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold text-center gradient-text mb-8">معرض قبل وبعد</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 stagger-animation">
+                    <div class="text-center">
+                        <div class="relative mb-4 image-zoom">
+                            <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm">قبل</div>
+                            <img src="https://picsum.photos/500/300?random=11" alt="قبل المكافحة" class="w-full rounded-lg shadow-lg" loading="lazy">
+                        </div>
+                        <p class="text-gray-600">منطقة مكتظة بالحشرات قبل العلاج</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="relative mb-4 image-zoom">
+                            <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm">بعد</div>
+                            <img src="https://picsum.photos/500/300?random=12" alt="بعد المكافحة" class="w-full rounded-lg shadow-lg" loading="lazy">
+                        </div>
+                        <p class="text-gray-600">نفس المنطقة بعد العلاج النهائي</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold gradient-text mb-4">اتصل بنا</h2>
+                    <p class="text-gray-600 text-lg">نحن هنا لمساعدتك على مدار الساعة</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 stagger-animation">
+                    <!-- Contact Info -->
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center ml-4">
+                                <i class="fas fa-phone-alt text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary text-lg">الهاتف</h4>
+                                <p class="text-gray-600">9200 12345</p>
+                                <p class="text-gray-600">+966 50 123 4567</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center ml-4">
+                                <i class="fab fa-whatsapp text-[#25D366] text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary text-lg">واتساب</h4>
+                                <p class="text-gray-600">00962780546629</p>
+                                <button onclick="openWhatsApp()" class="mt-2 text-[#25D366] hover:text-[#128C7E] font-medium">
+                                    <i class="fab fa-whatsapp ml-1"></i>
+                                    اضغط للتواصل مباشرة
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center ml-4">
+                                <i class="fas fa-envelope text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary text-lg">البريد الإلكتروني</h4>
+                                <p class="text-gray-600">info@pestcontrol.com</p>
+                                <p class="text-gray-600">support@pestcontrol.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center ml-4">
+                                <i class="fas fa-clock text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary text-lg">ساعات العمل</h4>
+                                <p class="text-gray-600">24 ساعة / 7 أيام</p>
+                                <p class="text-gray-600">خدمة طوارئ متاحة على مدار الساعة</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-2">
+                        <form id="contactForm" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-gray-700 mb-2 font-medium">الاسم</label>
+                                    <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300" placeholder="اسمك الكريم">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 mb-2 font-medium">البريد الإلكتروني</label>
+                                    <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300" placeholder="example@email.com">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-gray-700 mb-2 font-medium">رقم الهاتف</label>
+                                <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300" placeholder="05XXXXXXXX">
+                            </div>
+
+                            <div>
+                                <label class="block text-gray-700 mb-2 font-medium">نوع الاستفسار</label>
+                                <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300">
+                                    <option value="">اختر نوع الاستفسار</option>
+                                    <option value="service">استفسار عن خدمة</option>
+                                    <option value="price">استفسار عن سعر</option>
+                                    <option value="emergency">طلب خدمة طوارئ</option>
+                                    <option value="other">استفسار آخر</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-gray-700 mb-2 font-medium">الرسالة</label>
+                                <textarea required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300" rows="4" placeholder="اكتب رسالتك هنا..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-primary text-white py-4 rounded-lg font-bold text-lg hover:bg-secondary transition-all duration-300 transform hover:-translate-y-1">
+                                <i class="fas fa-paper-plane ml-2"></i>
+                                إرسال الرسالة
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 stagger-animation">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center animate-pulse-slow">
+                            <i class="fas fa-bug text-primary text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-white">مكافحة الحشرات</span>
+                    </div>
+                    <p class="text-gray-300 mb-6">شركة رائدة في مجال مكافحة الحشرات والقوارض، نقدم حلولاً شاملة وآمنة بضمان مكتوب ومواد معتمدة من وزارة الصحة.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-all duration-300 transform hover:-translate-y-1">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-all duration-300 transform hover:-translate-y-1">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-all duration-300 transform hover:-translate-y-1">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/00962780546629" target="_blank" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-[#25D366] transition-all duration-300 transform hover:-translate-y-1">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6">روابط سريعة</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-all duration-300 inline-flex items-center" onclick="event.preventDefault(); scrollToSection('home')">
+                            الرئيسية 
+                            <i class="fas fa-arrow-left mr-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                        </a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-all duration-300 inline-flex items-center" onclick="event.preventDefault(); scrollToSection('services')">
+                            الخدمات 
+                            <i class="fas fa-arrow-left mr-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                        </a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-all duration-300 inline-flex items-center" onclick="event.preventDefault(); scrollToSection('why-us')">
+                            لماذا نحن؟ 
+                            <i class="fas fa-arrow-left mr-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                        </a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-all duration-300 inline-flex items-center" onclick="event.preventDefault(); scrollToSection('blog')">
+                            المدونة 
+                            <i class="fas fa-arrow-left mr-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                        </a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-all duration-300 inline-flex items-center" onclick="event.preventDefault(); scrollToSection('contact')">
+                            اتصل بنا 
+                            <i class="fas fa-arrow-left mr-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                        </a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6">خدماتنا</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-all duration-300 inline-flex items-center" onclick="event.preventDefault(); showServiceDetails(1)">
+                            مكافحة القوارض 
+                            <i class="fas fa-arrow-left mr-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                        </a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-all duration-300 inline-flex items-center" onclick="event.preventDefault(); showServiceDetails(2)">
+                            إبادة الصراصير 
+                            <i class="fas fa-arrow-left mr-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                        </a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-all duration-300 inline-flex items-center" onclick="event.preventDefault(); showServiceDetails(3)">
+                            تعقيم المنازل 
+                            <i class="fas fa-arrow-left mr-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                        </a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-all duration-300 inline-flex items-center" onclick="event.preventDefault(); showServiceDetails(4)">
+                            خدمات الحدائق 
+                            <i class="fas fa-arrow-left mr-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                        </a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-all duration-300 inline-flex items-center" onclick="event.preventDefault(); openBookingModal()">
+                            طلب معاينة 
+                            <i class="fas fa-arrow-left mr-2 text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                        </a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6">النشرة البريدية</h4>
+                    <p class="text-gray-300 mb-4">اشترك في نشرتنا البريدية لتصلك أحدث النصائح والعروض</p>
+                    <form id="newsletterForm" class="space-y-3">
+                        <input type="email" required class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border border-gray-700 focus:border-primary focus:ring-2 focus:ring-primary transition-all duration-300" placeholder="بريدك الإلكتروني">
+                        <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg font-bold hover:bg-secondary transition-all duration-300 transform hover:-translate-y-1">اشترك الآن</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>© 2024 شركة مكافحة الحشرات. جميع الحقوق محفوظة.</p>
+                <p class="mt-2">تصميم وتطوير: فريق مكافحة الحشرات | <a href="https://wa.me/00962780546629" target="_blank" class="text-[#25D366] hover:text-[#128C7E]">تواصل عبر واتساب: 00962780546629</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Banner -->
+    <div id="cookieBanner" class="cookie-banner">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="mb-4 md:mb-0 md:mr-4">
+                    <p class="text-sm md:text-base">نستخدم ملفات تعريف الارتباط لتحسين تجربتك على موقعنا. باستخدامك لموقعنا، فإنك توافق على استخدامنا لملفات تعريف الارتباط.</p>
+                </div>
+                <div class="flex space-x-4">
+                    <button onclick="acceptCookies()" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-secondary transition-all duration-300">قبول</button>
+                    <button onclick="rejectCookies()" class="bg-gray-700 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-600 transition-all duration-300">رفض</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-md w-full p-8 animate-shake">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-primary">حجز معاينة مجانية</h3>
+                <button onclick="closeBookingModal()" class="text-gray-500 hover:text-gray-700 transition-colors duration-300">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <form id="quickBookingForm" class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 mb-2">الاسم</label>
+                    <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary transition-all duration-300">
+                </div>
+                <div>
+                    <label class="block text-gray-700 mb-2">رقم الهاتف</label>
+                    <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary transition-all duration-300">
+                </div>
+                <div>
+                    <label class="block text-gray-700 mb-2">المدينة</label>
+                    <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary transition-all duration-300">
+                </div>
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 bg-primary text-white py-3 rounded-lg font-bold hover:bg-secondary transition-all duration-300">
+                        تأكيد الحجز
+                    </button>
+                    <button type="button" onclick="openWhatsAppBooking()" class="flex-1 bg-[#25D366] text-white py-3 rounded-lg font-bold hover:bg-[#128C7E] transition-all duration-300">
+                        <i class="fab fa-whatsapp ml-2"></i>
+                        واتساب
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="successToast" class="fixed bottom-4 left-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg hidden z-50 transform transition-all duration-300">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle ml-2"></i>
+            <span>تم إرسال طلبك بنجاح!</span>
+        </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="errorToast" class="fixed bottom-4 left-4 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg hidden z-50 transform transition-all duration-300">
+        <div class="flex items-center">
+            <i class="fas fa-exclamation-circle ml-2"></i>
+            <span>حدث خطأ، يرجى المحاولة مرة أخرى!</span>
+        </div>
+    </div>
+
+    <script>
+        // Define data at the beginning
+        const servicesData = {
+            1: {
+                "title": "مكافحة القوارض والجرذان",
+                "description": "خدمة متكاملة لمكافحة جميع أنواع القوارض والجرذان باستخدام أحدث التقنيات والمواد الفعالة. نقدم ضماناً بعدم عودة القوارض مع متابعة دورية مجانية خلال فترة الضمان.",
+                "features": [
+                    "استخدام مصائد متطورة وآمنة",
+                    "مواد فعالة وغير ضارة بالبشر",
+                    "ضمان عدم العودة لمدة سنة",
+                    "متابعة دورية مجانية"
+                ],
+                "price": "تبدأ من 299 ريال"
+            },
+            2: {
+                "title": "إبادة الصراصير والنمل الأبيض",
+                "description": "قضاء تام على الصراصير والنمل الأبيض (الارضة) باستخدام مواد متخصصة وآمنة. نقدم خطة علاج شاملة مع ضمان النتائج.",
+                "features": [
+                    "علاج شامل للصراصير والنمل الأبيض",
+                    "مواد آمنة على الأطفال والحيوانات",
+                    "خطة علاج متكاملة",
+                    "ضمان النتائج لمدة سنة"
+                ],
+                "price": "تبدأ من 399 ريال"
+            },
+            3: {
+                "title": "تعقيم المنازل والمنشآت",
+                "description": "خدمات تعقيم شاملة للمنازل والمكاتب والمستشفيات باستخدام تقنيات التعقيم الحديثة ومواد معتمدة من وزارة الصحة.",
+                "features": [
+                    "تعقيم شامل بمواد معتمدة",
+                    "تغطية جميع الأسطح والزوايا",
+                    "شهادة تعقيم معتمدة",
+                    "خدمة سريعة وفعالة"
+                ],
+                "price": "تبدأ من 499 ريال"
+            },
+            4: {
+                "title": "خدمات الحدائق والمزارع",
+                "description": "حماية الحدائق والمزارع من الآفات الزراعية بطرق آمنة على النباتات والتربة، مع الحفاظ على البيئة والتنوع الحيوي.",
+                "features": [
+                    "مكافحة آفات الحدائق والمزارع",
+                    "طرق آمنة على النباتات",
+                    "حماية المحاصيل الزراعية",
+                    "استشارات زراعية مجانية"
+                ],
+                "price": "تبدأ من 599 ريال"
+            }
+        };
+
+        const articlesData = {
+            1: {
+                "title": "كيف تمنع ظهور الصراصير في الصيف؟",
+                "content": "مقال مفصل عن طرق الوقاية من الصراصير خلال فصل الصيف مع نصائح عملية وسهلة التطبيق...",
+                "date": "15 يونيو 2024",
+                "author": "فريق الخبراء"
+            },
+            2: {
+                "title": "الوقاية من النمل الأبيض في المنازل",
+                "content": "دليل شامل للوقاية من النمل الأبيض وحماية المنشآت من التلف...",
+                "date": "10 مايو 2024",
+                "author": "مهندس محمد"
+            },
+            3: {
+                "title": "أفضل طرق التعقيم المنزلي الآمن",
+                "content": "تعرف على أفضل الطرق الآمنة لتعقيم المنزل والحفاظ على صحة الأسرة...",
+                "date": "25 أبريل 2024",
+                "author": "د. سارة"
+            }
+        };
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuButton').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+            this.classList.toggle('active');
+        });
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+                // Close mobile menu if open
+                document.getElementById('mobileMenu').classList.add('hidden');
+            }
+        }
+
+        // Open WhatsApp function
+        function openWhatsApp() {
+            const phoneNumber = "00962780546629";
+            const message = "مرحباً، أود الاستفسار عن خدمات مكافحة الحشرات";
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        function openWhatsAppBooking() {
+            const phoneNumber = "00962780546629";
+            const name = document.querySelector('#quickBookingForm input[type="text"]').value || "عميل";
+            const phone = document.querySelector('#quickBookingForm input[type="tel"]').value || "غير محدد";
+            const city = document.querySelector('#quickBookingForm input:nth-child(3)').value || "غير محدد";
+            const message = `طلب حجز معاينة:\nالاسم: ${name}\nرقم الهاتف: ${phone}\nالمدينة: ${city}\nأرغب في حجز معاينة مجانية لمكافحة الحشرات`;
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            closeBookingModal();
+        }
+
+        // Booking modal functions
+        function openBookingModal() {
+            document.getElementById('bookingModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Show service details
+        function showServiceDetails(serviceId) {
+            const service = servicesData[serviceId];
+            if (service) {
+                const featuresList = service.features.map(feature => `• ${feature}`).join('\n');
+                const message = `🪲 ${service.title}\n\n📝 ${service.description}\n\n✨ المميزات:\n${featuresList}\n\n💰 السعر: ${service.price}\n\n💬 للاستفسار أو الحجز: 00962780546629`;
+                
+                if (confirm(`هل تريد التواصل عبر واتساب للحصول على تفاصيل الخدمة؟\n\n${service.title}`)) {
+                    const url = `https://wa.me/00962780546629?text=${encodeURIComponent(message)}`;
+                    window.open(url, '_blank');
+                }
+            }
+        }
+
+        // Show article
+        function showArticle(articleId) {
+            const article = articlesData[articleId];
+            if (article) {
+                const modal = document.createElement('div');
+                modal.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4';
+                modal.innerHTML = `
+                    <div class="bg-white rounded-xl max-w-2xl w-full p-6 max-h-[80vh] overflow-y-auto">
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-primary mb-2">${article.title}</h3>
+                                <div class="flex items-center text-gray-600 text-sm">
+                                    <span>${article.date}</span>
+                                    <span class="mx-2">•</span>
+                                    <span>${article.author}</span>
+                                </div>
+                            </div>
+                            <button onclick="this.parentElement.parentElement.parentElement.remove()" class="text-gray-500 hover:text-gray-700">
+                                <i class="fas fa-times text-2xl"></i>
+                            </button>
+                        </div>
+                        <div class="prose max-w-none">
+                            <p class="text-gray-700 leading-relaxed mb-6">${article.content}</p>
+                            <div class="bg-gray-50 p-4 rounded-lg mt-6">
+                                <p class="text-sm text-gray-600 mb-2">💡 نصائح إضافية:</p>
+                                <p class="text-gray-700">للحصول على استشارة مجانية أو طلب خدمة، يمكنك التواصل معنا عبر واتساب على الرقم: <strong>00962780546629</strong></p>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex justify-end">
+                            <button onclick="shareArticle(${articleId})" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition-all duration-300">
+                                <i class="fas fa-share-alt ml-2"></i>
+                                مشاركة المقال
+                            </button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+        }
+
+        // Share article function
+        function shareArticle(articleId) {
+            const article = articlesData[articleId];
+            if (article && navigator.share) {
+                navigator.share({
+                    title: article.title,
+                    text: article.content.substring(0, 100) + '...',
+                    url: window.location.href
+                });
+            } else {
+                const text = `${article.title}\n\n${article.content.substring(0, 150)}...\n\nلقراءة المقال كاملاً: ${window.location.href}\n\nللتواصل: 00962780546629`;
+                const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+                window.open(url, '_blank');
+            }
+        }
+
+        // Show all articles
+        function showAllArticles() {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4';
+            modal.innerHTML = `
+                <div class="bg-white rounded-xl max-w-4xl w-full p-6 max-h-[80vh] overflow-y-auto">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-primary">جميع المقالات</h3>
+                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-2xl"></i>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        ${Object.entries(articlesData).map(([id, article]) => `
+                            <div class="border border-gray-200 rounded-lg p-4 hover:border-primary transition-all duration-300">
+                                <h4 class="font-bold text-primary mb-2">${article.title}</h4>
+                                <p class="text-gray-600 text-sm mb-3">${article.content.substring(0, 100)}...</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-500">${article.date}</span>
+                                    <button onclick="showArticle(${id})" class="text-secondary hover:text-primary text-sm font-medium">
+                                        اقرأ المزيد <i class="fas fa-arrow-left mr-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Form submissions with validation
+        const forms = ['bookingForm', 'contactForm', 'newsletterForm', 'quickBookingForm'];
+        forms.forEach(formId => {
+            const form = document.getElementById(formId);
+            if (form) {
+                form.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    // Validate form
+                    const inputs = this.querySelectorAll('input[required], select[required], textarea[required]');
+                    let isValid = true;
+                    
+                    inputs.forEach(input => {
+                        if (!input.value.trim()) {
+                            input.classList.add('border-red-500');
+                            isValid = false;
+                        } else {
+                            input.classList.remove('border-red-500');
+                        }
+                    });
+                    
+                    if (!isValid) {
+                        showErrorToast('يرجى ملء جميع الحقول المطلوبة');
+                        return;
+                    }
+                    
+                    // Simulate API call
+                    try {
+                        // In a real application, you would send data to your backend here
+                        await new Promise(resolve => setTimeout(resolve, 1000));
+                        
+                        showSuccessToast('تم إرسال طلبك بنجاح! سنتواصل معك قريباً.');
+                        this.reset();
+                        
+                        if (formId === 'quickBookingForm') {
+                            closeBookingModal();
+                        }
+                    } catch (error) {
+                        showErrorToast('حدث خطأ، يرجى المحاولة مرة أخرى!');
+                    }
+                });
+            }
+        });
+
+        // Input validation
+        document.querySelectorAll('input, textarea, select').forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.value.trim()) {
+                    this.classList.remove('border-red-500');
+                }
+            });
+        });
+
+        // Success toast
+        function showSuccessToast(message = 'تم إرسال طلبك بنجاح!') {
+            const toast = document.getElementById('successToast');
+            toast.querySelector('span').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('animate-shake');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('animate-shake');
+            }, 3000);
+        }
+
+        // Error toast
+        function showErrorToast(message = 'حدث خطأ، يرجى المحاولة مرة أخرى!') {
+            const toast = document.getElementById('errorToast');
+            toast.querySelector('span').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('animate-shake');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('animate-shake');
+            }, 3000);
+        }
+
+        // Close modal on outside click
+        document.getElementById('bookingModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeBookingModal();
+            }
+        });
+
+        // Initialize date picker with tomorrow as minimum
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const dateInputs = document.querySelectorAll('input[type="date"]');
+        dateInputs.forEach(input => {
+            input.min = tomorrow.toISOString().split('T')[0];
+        });
+
+        // Cookie banner
+        function checkCookies() {
+            if (!localStorage.getItem('cookiesAccepted')) {
+                setTimeout(() => {
+                    document.getElementById('cookieBanner').classList.add('show');
+                }, 2000);
+            }
+        }
+
+        function acceptCookies() {
+            localStorage.setItem('cookiesAccepted', 'true');
+            document.getElementById('cookieBanner').classList.remove('show');
+            showSuccessToast('شكراً لقبولك ملفات تعريف الارتباط!');
+        }
+
+        function rejectCookies() {
+            localStorage.setItem('cookiesAccepted', 'false');
+            document.getElementById('cookieBanner').classList.remove('show');
+            showSuccessToast('تم حفظ تفضيلاتك.');
+        }
+
+        // Initialize cookie banner
+        checkCookies();
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.service-card, .testimonial-card, article').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Back to top button
+        const backToTop = document.createElement('button');
+        backToTop.className = 'fixed bottom-24 left-6 z-40 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-secondary transition-all duration-300 opacity-0';
+        backToTop.innerHTML = '<i class="fas fa-arrow-up"></i>';
+        backToTop.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.body.appendChild(backToTop);
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('opacity-0');
+                backToTop.classList.add('opacity-100');
+            } else {
+                backToTop.classList.remove('opacity-100');
+                backToTop.classList.add('opacity-0');
+            }
+        });
+
+        // Page load animation
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+        });
+
+        // Add WhatsApp click tracking
+        document.querySelectorAll('a[href*="whatsapp"], button[onclick*="whatsapp"]').forEach(el => {
+            el.addEventListener('click', () => {
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'whatsapp_click', {
+                        'event_category': 'engagement',
+                        'event_label': 'whatsapp_contact'
+                    });
+                }
+            });
+        });
+
+        // Service worker registration (for PWA capabilities)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(error => {
+                    console.log('Service Worker registration failed:', error);
+                });
+            });
+        }
+
+        // Offline detection
+        window.addEventListener('online', () => {
+            showSuccessToast('تم استعادة الاتصال بالإنترنت!');
+        });
+
+        window.addEventListener('offline', () => {
+            showErrorToast('أنت غير متصل بالإنترنت. يرجى التحقق من اتصالك.');
+        });
+
+        // Print page function
+        function printPage() {
+            window.print();
+        }
+
+        // Add print button to footer (optional)
+        const printButton = document.createElement('button');
+        printButton.className = 'fixed bottom-36 left-6 z-40 bg-gray-700 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-gray-600 transition-all duration-300 opacity-70 hover:opacity-100';
+        printButton.innerHTML = '<i class="fas fa-print"></i>';
+        printButton.onclick = printPage;
+        printButton.title = 'طباعة الصفحة';
+        document.body.appendChild(printButton);
+    </script>
+</body>
+</html>
